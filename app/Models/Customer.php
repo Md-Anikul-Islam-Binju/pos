@@ -17,5 +17,6 @@ class Customer extends Model
         'dob',
         'registration_date',
         'status',
+        'balance'
     ];
 }

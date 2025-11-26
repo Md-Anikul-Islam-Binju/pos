@@ -19,7 +19,7 @@
     <div class="col-12">
         @can('production-create')
         <div class="mb-3">
-            <a href="{{ route('production.create') }}" class="btn btn-success">Create Production</a>
+            <a href="{{ route('production.section') }}" class="btn btn-success">Create Production</a>
         </div>
         @endcan
 

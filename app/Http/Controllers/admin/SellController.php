@@ -40,7 +40,7 @@ class SellController extends Controller
         $stockProducts = ProductStock::with('product', 'showroom')->get();
         $productCategories = ProductCategory::all();
         $currencies = Currency::all();
-        $salesman = User::where('type', '=', 'salesman')->get();
+        $salesman = User::role('salesman')->get();
         $customers = Customer::all();
         $accounts = Account::all();
         return view('admin.pages.sell.create',

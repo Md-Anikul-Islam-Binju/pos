@@ -47,7 +47,7 @@
                             <td>{{ $accountTransferData->toAccount->name }}</td>
                             <td>{{ $accountTransferData->amount }}</td>
                             <td>
-                                <form method="POST" action="{{ route('account.transfer.update.status', $accountTransferData->id) }}" id="statusForm{{ $accountTransferData->id }}">
+                                <form method="POST" action="{{ route('account.transfer.update.status', ['account_transfer' => $accountTransferData->id, 'status' => $status]) }}" id="statusForm{{ $accountTransferData->id }}">
                                     @csrf
                                     <input type="hidden" name="status" id="statusInput{{ $accountTransferData->id }}">
                                     <select class="form-select form-select-sm"

@@ -166,17 +166,23 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6 d-flex flex-wrap gap-2" id="image-preview-row">
-                                                @foreach(json_decode($product->images) as $key => $image)
-                                                    <div class="image-container" id="image-{{ $key }}">
-                                                        <img src="{{ asset('uploads/' . $image) }}" alt="Product Image" />
-                                                        <button class="btn-overlay delete-image" data-image="{{ $image }}"
-                                                                data-key="{{ $key }}" data-product-id="{{ $product->id }}" type="button">
-                                                            <i class="fas fa-trash"></i>
-                                                        </button>
-                                                    </div>
-                                                @endforeach
-                                            </div>
+                                            @foreach($product as $item)
+                                                <div class="col-md-6 d-flex flex-wrap gap-2" id="image-preview-row">
+                                                    @foreach(json_decode($item->images ?? '[]') as $key => $image)
+                                                        <div class="image-container" id="image-{{ $key }}">
+                                                            <img src="{{ asset('storage/' . $image) }}" alt="Product Image" />
+
+                                                            <button class="btn-overlay delete-image"
+                                                                    data-image="{{ $image }}"
+                                                                    data-key="{{ $key }}"
+                                                                    data-product-id="{{ $item->id }}"
+                                                                    type="button">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
 
                                             <div class="col-md-6 d-flex flex-wrap gap-2" id="thumb-preview-row">
                                                 <div class="image-container" id="product-thumbnail">

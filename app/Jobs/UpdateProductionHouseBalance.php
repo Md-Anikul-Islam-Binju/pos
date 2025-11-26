@@ -37,10 +37,10 @@ class UpdateProductionHouseBalance implements ShouldQueue
             Log::info("Processing Production House ID: {$house->id}");
 
             // Get the total sales and payments for each customer
-            $totalProduction = Production::where('house_id', $house->id)
+            $totalProduction = Production::where('production_house_id', $house->id)
                 ->sum('net_total');
 
-            $totalProductionPaid = Production::where('house_id', $house->id)
+            $totalProductionPaid = Production::where('production_house_id', $house->id)
                 ->sum('amount');
 
             $totalPayments = ProductionPayment::where('house_id', $house->id)

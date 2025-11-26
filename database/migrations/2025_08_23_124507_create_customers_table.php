@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->string('phone')->nullable();
+            $table->double('balance', 15,2)->default(0);
             $table->string('email')->nullable();
             $table->text('address')->nullable();
             $table->date('dob')->nullable();
